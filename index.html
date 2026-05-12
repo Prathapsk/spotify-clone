@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-links">
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                    <li><a href="#"><i class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a></li>
+                    <li><a href="#"><i class="fa-solid fa-book-open"></i> <span>Your Library</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <ul>
+                    <li><a href="#"><div class="icon-box create"><i class="fa-solid fa-plus"></i></div> <span>Create Playlist</span></a></li>
+                    <li><a href="#"><div class="icon-box liked"><i class="fa-solid fa-heart"></i></div> <span>Liked Songs</span></a></li>
+                </ul>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="playlists scrollbar">
+                <ul>
+                    <li>Tamil Hits</li>
+                    <li>AR Rahman Magic</li>
+                    <li>Workout Mix</li>
+                    <li>Chill Vibes</li>
+                    <li>Top 50 Global</li>
+                    <li>Sad Songs</li>
+                    <li>Love Songs</li>
+                    <li>Vibe Check</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content scrollbar">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="nav-arrows">
+                    <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+                    <button><i class="fa-solid fa-chevron-left"></i></button>
+                    <button><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="user-menu">
+                    <button class="upgrade-btn">Explore Premium</button>
+                    <button class="install-btn"><i class="fa-regular fa-circle-down"></i> Install App</button>
+                    <div class="profile">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-wrapper">
+                <div class="greeting-section">
+                    <h2>Good evening</h2>
+                    <div class="quick-grid" id="quick-grid">
+                        <!-- Quick play cards injected via JS -->
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Your Top Mixes</h2>
+                    <a href="#">Show all</a>
+                </div>
+                <div class="cards-grid" id="cards-grid">
+                    <!-- Cards injected via JS -->
+                </div>
+                
+                <div class="section-header">
+                    <h2>Recently Played</h2>
+                    <a href="#">Show all</a>
+                </div>
+                <!-- Table for songs -->
+                <div class="song-list-container">
+                    <table class="song-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Album</th>
+                                <th>Date added</th>
+                                <th><i class="fa-regular fa-clock"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="song-list-body">
+                            <!-- Rows injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Playback Bar -->
+    <div class="player-bar">
+        <div class="now-playing" id="now-playing">
+            <img src="https://picsum.photos/id/10/50/50" alt="cover" id="current-cover">
+            <div class="track-info">
+                <div class="track-name" id="current-title">Select a song</div>
+                <div class="track-artist" id="current-artist">-</div>
+            </div>
+            <i class="fa-regular fa-heart like-btn"></i>
+        </div>
+
+        <div class="player-controls">
+            <div class="controls-buttons">
+                <button class="control-btn"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="control-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn" id="play-pause-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="control-btn"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <span class="time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="right-controls">
+            <button class="control-btn"><i class="fa-solid fa-microphone"></i></button>
+            <button class="control-btn"><i class="fa-solid fa-bars"></i></button>
+            <button class="control-btn"><i class="fa-solid fa-laptop"></i></button>
+            <div class="volume-container">
+                <button class="control-btn"><i class="fa-solid fa-volume-high"></i></button>
+                <div class="volume-bar-bg" id="volume-bar-bg">
+                    <div class="volume-bar-fill" id="volume-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
